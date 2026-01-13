@@ -1,0 +1,220 @@
+@charset "UTF-8";
+@use "variable" as vr;
+/*クラス定義 (これより下を消す)*/
+.contactSection {
+	background: linear-gradient(to top, #92f5ee 0%, #54cadc 50%);
+	position: relative;
+	padding: 20px 20px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	@include vr.f-gothic;
+	font-weight: 700;
+	padding-bottom: 60px;
+
+	// ドット背景を擬似要素で追加
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-image: radial-gradient(
+			rgba(255, 255, 255, 0.3) 2px,
+			transparent 2px
+		);
+		background-size: 20px 20px; // ドットのサイズ
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.contactContainer {
+		img {
+			width: 286px;
+			height: 76px;
+			margin-top: 70px;
+		}
+
+		h2 {
+			font-size: vr.rem(48);
+			color: vr.$c-white;
+			padding-bottom: 20px;
+		}
+
+		p {
+			font-size: vr.rem(16);
+			letter-spacing: vr.rem(0.08);
+			color: vr.$c-black;
+			line-height: vr.rem(24);
+		}
+	}
+	.contactButtons {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding-top: vr.rem(50);
+		z-index: 4;
+		position: relative;
+	}
+	.inquiryBtn,
+	.phoneBtn {
+		color: vr.$c-white;
+		margin-bottom: vr.rem(20);
+		width: vr.rem(630);
+		height: vr.rem(115);
+		font-size: vr.rem(24);
+		padding: 30px;
+		border-radius: 85px;
+		letter-spacing: vr.rem(0.08);
+	}
+
+	.inquiryBtn {
+		background-color: vr.$c-accent;
+
+		&:hover {
+			opacity: 0.8;
+		}
+	}
+	/* Show desktop icon by default */
+	.icon-desktop {
+		display: inline-block;
+	}
+	.icon-mobile {
+		display: none;
+	}
+	.phoneBtn {
+		background-color: vr.$c-main;
+
+		&:hover {
+			opacity: 0.8;
+		}
+	}
+
+	.contactNote {
+		text-align: right;
+	}
+}
+
+.footerContainer {
+	background-color: #c6c6c6;
+	color: vr.$c-white;
+	text-align: center;
+	@include vr.f-gothic;
+	font-weight: 700;
+	letter-spacing: vr.rem(0.08);
+	line-height: vr.rem(24);
+	padding: vr.rem(30);
+}
+
+@media (max-width: 430px) {
+	.contactSection {
+		background: linear-gradient(to top, #92f5ee 0%, #54cadc 50%);
+		position: relative;
+		padding: 20px 20px;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		@include vr.f-gothic;
+		font-weight: 700;
+		padding-bottom: 30px;
+
+		// ドット背景を擬似要素で追加
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-image: radial-gradient(
+				rgba(255, 255, 255, 0.3) 2px,
+				transparent 2px
+			);
+			background-size: 20px 20px; // ドットのサイズ
+			z-index: 0;
+			pointer-events: none;
+		}
+
+		.contactContainer {
+			img {
+				width: 214px;
+				height: 57px;
+				margin-top: 20px;
+			}
+
+			h2 {
+				font-size: vr.rem(32);
+				padding-bottom: 20px;
+			}
+
+			p {
+				font-size: vr.rem(16);
+				text-align: left;
+				width: 330px;
+			}
+		}
+		.contactButtons {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding-top: vr.rem(50);
+			z-index: 4;
+			position: relative;
+		}
+		.inquiryBtn,
+		.phoneBtn {
+			margin-bottom: vr.rem(20);
+			width: vr.rem(330);
+			height: vr.rem(82);
+			font-size: vr.rem(16);
+			padding: 30px;
+			border-radius: 85px;
+		}
+
+		.inquiryBtn {
+			background-color: vr.$c-accent;
+
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+
+		.icon-desktop {
+			display: none; /* hide desktop icon */
+		}
+		.icon-mobile {
+			display: inline-block; /* show mobile icon */
+		}
+
+		.phoneBtn {
+			background-color: vr.$c-main;
+
+			&:hover {
+				opacity: 0.8;
+			}
+		}
+
+		.contactNote {
+			text-align: center;
+
+			p {
+				font-size: vr.rem(10);
+				text-align: center;
+				font-weight: 400;
+				letter-spacing: vr.rem(0.16);
+			}
+		}
+	}
+
+	.footerContainer {
+		padding: vr.rem(10);
+		font-size: vr.rem(10);
+	}
+}

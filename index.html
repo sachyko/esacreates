@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- google font -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<!-- 🔧 ADDED: Swiper CSS (needed for slider) -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+		/>
+		<!-- font awesome -->
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+			integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+			crossorigin="anonymous"
+			referrerpolicy="no-referrer"
+		/>
+
+		<!-- swiper.css -->
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/swiper/swiper-bundle.min.css"
+		/>
+		<!-- CSS -->
+		<link rel="stylesheet" href="./css/reset.css" />
+		<link rel="stylesheet" href="./css/style.css" />
+
+		<title>総合クラウド点呼システム IT点呼キーパー</title>
+		<meta
+			content="IT点呼・対面点呼・電話点呼・スマホ点呼を全て1つに。IT点呼キーパーは、貨物／旅客自動車運送事業者向けの総合クラウド点呼システムです。ITを活用し、営業所と車庫間で離れていても、ドライバーと運行管理者同士が顔を見ながら点呼を行えます。"
+			name="description"
+		/>
+	</head>
+	<body>
+		<nav id="siteNav">
+			<!-- Left: logo -->
+			<div class="logo-container">
+				<img src="./img/logo@2x.png" alt="logo" />
+			</div>
+
+			<!-- Right (SP only): phone + mail + hamburger -->
+			<!-- NEW: these icons are outside the overlay so they match your reference image -->
+			<div class="sp-right">
+				<a
+					href="tel:0120-000-000"
+					class="icon-btn"
+					id="spPhone"
+					aria-label="電話"
+				>
+					<i class="fas fa-phone"></i>
+				</a>
+				<a
+					href="mailto:info@example.com"
+					class="icon-btn"
+					id="spMail"
+					aria-label="メール"
+				>
+					<i class="fas fa-envelope"></i>
+				</a>
+
+				<!-- Hamburger: becomes x when active -->
+				<button
+					class="hamburger"
+					id="hamburger"
+					aria-label="メニュー"
+					aria-expanded="false"
+					aria-controls="mobileMenu"
+				>
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</div>
+
+			<!-- Mobile overlay menu -->
+
+			<div class="mobile-menu" id="mobileMenu">
+				<ul class="mobile-links">
+					<li><a class="nav-link" href="#product">製品情報</a></li>
+					<li><a class="nav-link" href="#merit">メリット</a></li>
+					<li><a class="nav-link" href="#device">対応機器</a></li>
+					<li><a class="nav-link" href="#example">導入事例</a></li>
+					<!-- FIXED stray "<" -->
+				</ul>
+
+				<div class="mobile-buttons">
+					<a href="#contact" class="btn pink"
+						><i class="fas fa-envelope"></i>お問い合わせ</a
+					>
+					<a href="./dl/ittenko-document.pdf" class="btn blue" target="_blank">
+						<i class="fas fa-file-alt"></i>資料ダウンロード
+					</a>
+				</div>
+			</div>
+
+			<!-- Desktop Right -->
+			<div class="nav-right">
+				<ul class="navigation-list">
+					<li><a class="nav-link" href="#product">製品情報</a></li>
+					<li><a class="nav-link" href="#merit">メリット</a></li>
+					<li><a class="nav-link" href="#device">対応機器</a></li>
+					<li><a class="nav-link" href="#example">導入事例</a></li>
+				</ul>
+
+				<!-- give it an id so JS can find it -->
+				<div class="nav-cta-button" id="desktopCTA">
+					<i class="fas fa-envelope"></i>
+					<!-- use FA5 class "fas", not "fa-solid" -->
+					<span>お問い合わせ</span>
+				</div>
+			</div>
+		</nav>
+
+		<!-- NEW: spacer equals fixed header height so content never hides it -->
+		<div class="nav-spacer" aria-hidden="true"></div>
+
+		<div class="hero-section">
+			<div class="hero-1st-container">
+				<div class="hero-text">
+					<div class="hero-heading">
+						<h2 class="main">IT点呼システム</h2>
+						<h3 class="subtitle">
+							運送業務を未来へ運ぶ<br />点呼フルサポートシステム
+						</h3>
+						<div class="hero-deco-line">
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+							<span class="dot"></span>
+						</div>
+					</div>
+
+					<div class="device-image">
+						<img src="./img/top-mv-img01@2x.png" alt="laptop" />
+					</div>
+
+					<div class="hero-features">
+						<h2 class="feature-circle">クラウド一括管理</h2>
+						<h2 class="feature-circle">点呼移動不要！</h2>
+						<h2 class="feature-circle">かんたん操作</h2>
+					</div>
+				</div>
+			</div>
+
+			<div class="cta-buttons">
+				<a href="./dl/ittenko-document.pdf" class="btn btn-download"
+					><span class="btn-icon"
+						><i class="fas fa-file-alt" aria-hidden="true"></i></span
+					>資料ダウンロード</a
+				>
+				<a href="#" class="btn btn-contact">
+					<span class="btn-icon"
+						><i class="fas fa-envelope" aria-hidden="true"></i></span
+					>お問い合わせ</a
+				>
+			</div>
+		</div>
+
+		<!-- About Me Section -->
+		<div class="aboutMe-section" id="product">
+			<div class="aboutMe-container">
+				<h2>IT点呼キーパーとは？</h2>
+				<img
+					src="./img/top-about-img01@2x.png"
+					class="about-img"
+					alt="cloud-system"
+				/>
+				<p class="first-text">
+					IT点呼キーパーで<span class="text-span"
+						>点呼結果をクラウド一括管理。</span
+					>
+				</p>
+				<p class="second-text">
+					<span class="text-span">業務効率化</span>・<span class="text-span"
+						>人的負担軽減</span
+					>・<span class="text-span">虚偽報告防止</span>など,
+					安心安全な運行管理を実現します。
+				</p>
+			</div>
+		</div>
+
+		<div class="solution-section">
+			<div class="solution-container">
+				<div class="solution-text">
+					<p>IT点呼キーパーなら</p>
+					<h2>こんな<span class="solution-span">お悩みも解決！</span></h2>
+				</div>
+
+				<div class="solution-images">
+					<div class="solution-row">
+						<div class="image-wrapper">
+							<img
+								class="solution-img1"
+								alt="solution"
+								src="./img/top-solution-img01@2x.png"
+							/>
+						</div>
+						<div class="image-wrapper">
+							<img
+								class="solution-img2"
+								alt="solution"
+								src="./img/top-solution-img02@2x.png"
+							/>
+						</div>
+					</div>
+					<div class="solution-row">
+						<div class="image-wrapper">
+							<img
+								class="solution-img3"
+								alt="solution"
+								src="./img/top-solution-img03@2x.png"
+							/>
+						</div>
+						<div class="image-wrapper">
+							<img
+								class="solution-img4"
+								alt="solution"
+								src="./img/top-solution-img04@2x.png"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Mobile swiper version -->
+		<div class="solution-swiper swiper">
+			<div class="swiper-wrapper">
+				<div class="swiper-slide">
+					<div class="solution-card">
+						<p class="solution-tag">お悩み 01</p>
+						<div class="image-wrapper">
+							<img src="./img/top-solution-img01@2x.png" alt="solution 01" />
+						</div>
+						<p class="solution-badge">これで解決！</p>
+					</div>
+				</div>
+				<div class="swiper-slide">
+					<div class="solution-card">
+						<p class="solution-tag">お悩み 02</p>
+						<div class="image-wrapper">
+							<img src="./img/top-solution-img02@2x.png" alt="solution 02" />
+						</div>
+						<p class="solution-badge">これで解決！</p>
+					</div>
+				</div>
+				<div class="swiper-slide">
+					<div class="solution-card">
+						<p class="solution-tag">お悩み 03</p>
+						<div class="image-wrapper">
+							<img src="./img/top-solution-img03@2x.png" alt="solution 03" />
+						</div>
+						<p class="solution-badge">これで解決！</p>
+					</div>
+				</div>
+				<div class="swiper-slide">
+					<div class="solution-card">
+						<p class="solution-tag">お悩み 04</p>
+						<div class="image-wrapper">
+							<img src="./img/top-solution-img04@2x.png" alt="solution 04" />
+						</div>
+						<p class="solution-badge">これで解決！</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- ADDED: bullets under the card -->
+			<div class="swiper-pagination"></div>
+			<!-- ADDED: custom arrow buttons (clickable) -->
+			<div class="swiper-button-prev" aria-label="前へ"></div>
+			<div class="swiper-button-next" aria-label="次へ"></div>
+		</div>
+
+		<div class="benefits-section" id="merit">
+			<div class="benefits-container">
+				<div class="benefits-text">
+					<p>IT点呼キーパーを</p>
+					<h2>導入する<span class="benefits-span">メリット</span></h2>
+				</div>
+			</div>
+
+			<div class="tab-section">
+				<div class="tab-buttons">
+					<button class="tab-button active" data-tab="manager">
+						運行管理者
+					</button>
+					<button class="tab-button" data-tab="driver">ドライバー</button>
+					<button class="tab-button" data-tab="owner">経営者</button>
+				</div>
+
+				<div class="tab-content-wrapper">
+					<!-- 運行管理者 -->
+					<div class="tab-content-container active" id="manager">
+						<img
+							src="./img/top-merit-img01.png"
+							alt="manager-icon"
+							class="benefit-icon"
+						/>
+						<h3>運行管理者のメリット</h3>
+
+						<ul class="benefit-list">
+							<li class="benefit-item">
+								<span class="num">1</span>
+								<div class="benefit-box">
+									<p>
+										<span class="highlight">運行管理者が車庫にいなくても</span
+										>、営業所からドライバーと
+										<span class="highlight">IT点呼により顔を見ながら点呼</span
+										>ができます。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">2</span>
+								<div class="benefit-box">
+									<p>
+										点呼結果が自動でクラウドに保存され、
+										<span class="highlight">管理がスムーズ</span>になります。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">3</span>
+								<div class="benefit-box">
+									<p>
+										<span class="highlight">データ化</span>された点呼結果から
+										<span class="highlight">点呼記録簿が作成</span>できます。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">4</span>
+								<div class="benefit-box">
+									<p>
+										点呼結果・点呼記録簿は
+										<span class="highlight">いつでもどこでも確認・出力</span
+										>できるので、
+										<span class="highlight">監査の時も慌てず対応</span
+										>できるようになります。
+									</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+					<!-- ドライバー -->
+					<div class="tab-content-container" id="driver">
+						<img
+							src="./img/top-merit-img02.png"
+							alt="manager-icon"
+							class="benefit-icon"
+						/>
+						<h3>ドライバーのメリット</h3>
+
+						<ul class="benefit-list">
+							<li class="benefit-item">
+								<span class="num">1</span>
+								<div class="benefit-box">
+									<p>
+										対面点呼のために<span class="highlight"
+											>離れた営業所まで向かう時間が削減</span
+										>されます。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">2</span>
+								<div class="benefit-box">
+									<p>
+										遠隔地の場合でも
+										<span class="highlight">スマートフォンで点呼</span
+										><span class="regular">※</span>が行えます。
+										<span class="regular">※オプション</span>
+									</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+					<!-- 経営者 -->
+					<div class="tab-content-container" id="owner">
+						<img
+							src="./img/top-merit-img03.png"
+							alt="manager-icon"
+							class="benefit-icon"
+						/>
+						<h3>ドライバーのメリット</h3>
+
+						<ul class="benefit-list">
+							<li class="benefit-item">
+								<span class="num">1</span>
+								<div class="benefit-box">
+									<p>
+										<span class="highlight"
+											>点呼結果が自動でクラウドに保存・管理</span
+										>されるので、<span class="highlight"
+											>改ざん・不正利用防止</span
+										>に繋がります。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">2</span>
+								<div class="benefit-box">
+									<p>
+										<span class="highlight">営業所ごとにバラついていた</span
+										>され、<span class="highlight">点呼簿の質が向上</span
+										>されます。
+									</p>
+								</div>
+							</li>
+
+							<li class="benefit-item">
+								<span class="num">3</span>
+								<div class="benefit-box">
+									<p>
+										クラウド化により、<span class="highlight"
+											>営ペーパーレスで経費削減</span
+										>に繋がります。
+									</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ✅ Updated IT点呼キーパー対応機器 Section -->
+		<div class="productDetailsSection" id="device">
+			<div class="productDetailsContainer">
+				<div class="productDetailsText">
+					<div class="productText">
+						<h2>IT点呼キーパー<span class="highlight">対応機器</span></h2>
+					</div>
+					<p>
+						IT点呼キーパーはアルコール検知器・血圧計との連携可能。
+						測定結果の自動保存・CSVファイル出力など業務効率化をサポートする便利な機能を搭載。
+					</p>
+				</div>
+			</div>
+
+			<div class="device-grid">
+				<div class="device-box">
+					<button
+						class="device-header js-accordion"
+						aria-expanded="false"
+						aria-controls="acc-alcohol"
+					>
+						<span class="header-title"
+							>IT点呼キーパーに対応するアルコール検知器</span
+						>
+						<span class="acc-round"
+							><i class="fas fa-plus acc-icon" aria-hidden="true"></i
+						></span>
+					</button>
+
+					<!-- collapsible -->
+					<div class="device-content">
+						<div class="device-row">
+							<div class="col1">オムロンヘルスケア株式会社</div>
+							<div class="col2">・・・</div>
+							<div class="col3">
+								健太郎HBP-9031C<br />
+								健太郎HBP-9030
+							</div>
+						</div>
+						<div class="device-row">
+							<div class="col1">株式会社エー・アンド・デイ</div>
+							<div class="col2">・・・</div>
+							<div class="col3">診之助Slim TM-2657P</div>
+						</div>
+						<div class="device-row">
+							<div class="col1">株式会社タニタ</div>
+							<div class="col2">・・・</div>
+							<div class="col3">業務用全自動血圧計<br />BP-910</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Box 2 -->
+				<div class="device-box">
+					<button
+						class="device-header js-accordion"
+						aria-expanded="false"
+						aria-controls="acc-bp"
+					>
+						<span class="header-title">IT点呼キーパーに対応する血圧計</span>
+						<span class="acc-round"
+							><i class="fas fa-plus acc-icon" aria-hidden="true"></i
+						></span>
+					</button>
+
+					<div class="device-content">
+						<div class="device-row">
+							<div class="col1">オムロンヘルスケア株式会社</div>
+							<div class="col2">・・・</div>
+							<div class="col3">
+								健太郎HBP-9031C<br />
+								健太郎HBP-9030
+							</div>
+						</div>
+						<div class="device-row">
+							<div class="col1">株式会社エー・アンド・デイ</div>
+							<div class="col2">・・・</div>
+							<div class="col3">診之助Slim TM-2657P</div>
+						</div>
+						<div class="device-row">
+							<div class="col1">株式会社タニタ</div>
+							<div class="col2">・・・</div>
+							<div class="col3">
+								業務用全自動血圧計<br />
+								BP-910
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="resultsSection" id="example">
+			<div class="resultSectionContainer">
+				<div class="resultsText">
+					<h2>
+						実際の<span class="highlight">導入効果</span>とIT点呼の<span
+							class="highlight"
+							>実施率</span
+						>
+					</h2>
+				</div>
+
+				<div class="resultsImages">
+					<div class="resultsImagesContainer">
+						<img
+							src="./img/top-effect-img01@2x.jpg"
+							alt="results"
+							class="effect1"
+						/>
+						<p class="info">※クリックで拡大します。</p>
+					</div>
+
+					<div class="resultsImagesContainer">
+						<img
+							src="./img/top-effect-img02@2x.jpg"
+							alt="results"
+							class="effect2"
+						/>
+						<p>※クリックで拡大します。</p>
+					</div>
+				</div>
+			</div>
+			<div class="resultLinks">
+				<div class="resultLinksText">
+					<p>
+						参考：<a
+							href="https://www.mlit.go.jp/jidosha/content/001311692.pdf"
+							target="_blank"
+							>国土交通省 中小トラック運送業のためのITツー<span
+								>ル活用ガイドブック</span
+							></a
+						>
+						<br />
+						引用：<a
+							href="https://www.tele-nishi.co.jp/biz/ittenko/"
+							target="_blank"
+							>テレニシ公式サイトより引用</a
+						>
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true">
+			<div class="modalContent" role="document">
+				<!-- 🔧 ADDED -->
+				<button
+					class="modalClose"
+					id="modalClose"
+					aria-label="閉じる"
+					type="button"
+				>
+					&times;
+				</button>
+				<img
+					id="modalImage"
+					class="modalImage"
+					src=""
+					alt="modal image"
+					tabindex="-1"
+				/>
+			</div>
+		</div>
+
+		<div class="contactSection" id="contact">
+			<div class="contactContainer">
+				<img src="./img/contact-dec01@2x.png" alt="contactInfo" />
+				<h2>お問い合わせ</h2>
+				<p>
+					製品の詳しいご相談・資料請求は<br />
+					下記のお問合せ専⽤フォームまたはお電話にてお気軽にお問合せください。
+				</p>
+
+				<div class="contactButtons">
+					<a href="#" class="inquiryBtn">
+						<!-- Desktop icon -->
+						<i class="fa-solid fa-file-invoice icon-desktop"></i>
+						<!-- Mobile icon -->
+						<i class="fa-solid fa-envelope icon-mobile"></i>
+						まずは無料でお問い合わせする
+					</a>
+					<a href="#" class="phoneBtn">
+						<i class="fa-solid fa-phone-volume"></i> お電話はこちら
+					</a>
+				</div>
+
+				<div class="contactNote">
+					<p>受付時間：月曜日〜金曜日 9:00〜18:00 ※土日祝日は休業</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="footerContainer">
+			<p>総合クラウド点呼システム IT点呼キーパー</p>
+		</div>
+
+		<!-- 🔧 ADDED: Swiper JS (needed for slider) -->
+		<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+		<!-- JS -->
+		<script type="text/javascript" src="./js/common.js"></script>
+	</body>
+</html>

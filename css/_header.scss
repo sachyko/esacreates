@@ -1,0 +1,353 @@
+@charset "UTF-8";
+@use "variable" as vr;
+/*クラス定義 (これより下を消す)*/
+
+:root {
+	--nav-h: 72px;
+}
+
+body.no-scroll {
+	overflow: hidden;
+}
+
+/* Scope header rules to this nav specifically */
+nav#siteNav {
+	/* desktop-first layout */
+	display: flex;
+	align-items: center;
+	justify-content: flex-start; // left-align; push right with auto margin
+	background: vr.$c-white;
+	padding: vr.rem(16) vr.rem(250);
+	padding-top: calc(env(safe-area-inset-top, 0px) + #{vr.rem(16)});
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+
+	box-sizing: border-box;
+	z-index: 10000;
+	// isolation: isolate;
+	// transform: translateZ(0);
+
+	.logo-container {
+		display: flex;
+		align-items: center;
+		min-height: vr.rem(40);
+	}
+
+	.logo-container img {
+		height: vr.rem(40);
+		display: block;
+		object-fit: contain;
+		&:hover {
+			opacity: 0.7;
+		}
+	}
+
+	/* desktop right area */
+	.nav-right {
+		margin-left: auto;
+		display: flex;
+		align-items: center;
+		gap: vr.rem(20);
+	}
+
+	.navigation-list {
+		display: flex;
+		gap: vr.rem(30);
+		li {
+			cursor: pointer;
+			padding: 0 vr.rem(10);
+			list-style: none;
+		}
+	}
+
+	/* link color consistency */
+	.navigation-list a:link,
+	.navigation-list a:visited,
+	.navigation-list a:active,
+	.mobile-links a:link,
+	.mobile-links a:visited,
+	.mobile-links a:active {
+		color: vr.$c-main;
+	}
+	.navigation-list a:hover,
+	.mobile-links a:hover {
+		opacity: 0.7;
+	}
+
+	/* ===== Desktop CTA ===== */
+	.nav-cta-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: vr.rem(8);
+		width: vr.rem(193);
+		height: vr.rem(51);
+		border: 2px solid vr.$c-main;
+		border-radius: 30px;
+		color: vr.$c-main;
+		text-decoration: none;
+		font-weight: 500;
+		transition: background-color 0.3s ease, border-color 0.3s ease,
+			opacity 0.2s ease;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.7;
+		}
+
+		/* ✅ matches JS toggle */
+		&.is-scrolled {
+			background: vr.$c-accent;
+			border-color: vr.$c-accent;
+			color: vr.$c-white;
+			i,
+			span {
+				color: inherit;
+			}
+		}
+	}
+
+	/* SP right cluster (phone/mail/hamburger) */
+	.sp-right {
+		display: none; // hidden on desktop
+		margin-left: auto;
+		align-items: center;
+		gap: vr.rem(16);
+		flex: 0 0 auto;
+
+		.icon-btn {
+			width: vr.rem(40);
+			height: vr.rem(40);
+			border-radius: 9999px;
+			border: 2px solid vr.$c-main;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			color: vr.$c-main; // icon color via inherit
+			text-decoration: none;
+			background: transparent; // default transparent
+			transition: background-color 0.25s ease, border-color 0.25s ease,
+				color 0.2s ease, opacity 0.2s ease;
+
+			&:hover {
+				opacity: 0.7;
+			}
+			i {
+				font-size: vr.rem(18);
+				color: inherit;
+			}
+		}
+
+		.hamburger {
+			display: none; // shown by media query
+			width: 24px;
+			height: 24px;
+			cursor: pointer;
+			position: relative;
+			z-index: 2000;
+			transition: opacity 0.2s;
+			&:hover {
+				opacity: 0.7;
+			}
+
+			span {
+				position: absolute;
+				left: 0;
+				right: 0;
+				height: 2px;
+				background: vr.$c-main;
+				border-radius: 2px;
+				transform-origin: 50% 50%;
+				backface-visibility: hidden;
+				transform: translateZ(0);
+				&:nth-child(1) {
+					top: 4px;
+				}
+				&:nth-child(2) {
+					top: 11px;
+				}
+				&:nth-child(3) {
+					top: 18px;
+				}
+				transition: transform 0.25s ease, opacity 0.25s ease, top 0.25s ease;
+			}
+
+			&.active {
+				span {
+					top: 11px;
+				}
+				span:nth-child(1) {
+					transform: rotate(45deg);
+				}
+				span:nth-child(2) {
+					opacity: 0;
+				}
+				span:nth-child(3) {
+					transform: rotate(-45deg);
+				}
+			}
+		}
+	}
+
+	/* mobile overlay menu */
+	.mobile-menu {
+		display: none;
+		position: fixed;
+		inset: 0;
+		width: 100vw;
+		height: 100vh;
+		background: vr.$c-white;
+		z-index: 1500;
+		padding: vr.rem(32) vr.rem(24);
+
+		.mobile-icons {
+			display: flex;
+			justify-content: flex-end;
+			gap: vr.rem(16);
+			font-size: vr.rem(20);
+			color: vr.$c-main;
+			i:hover {
+				opacity: 0.7;
+			}
+		}
+
+		.mobile-links {
+			margin-top: vr.rem(32);
+			li {
+				margin-bottom: vr.rem(20);
+				color: vr.$c-main;
+				cursor: pointer;
+				&:hover {
+					opacity: 0.7;
+				}
+			}
+		}
+
+		.mobile-buttons {
+			margin-top: vr.rem(32);
+			display: flex;
+			flex-direction: column;
+			gap: vr.rem(16);
+
+			.btn {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: vr.rem(10);
+				padding: vr.rem(14);
+				border-radius: vr.rem(30);
+				color: vr.$c-white;
+				text-decoration: none;
+				transition: opacity 0.2s;
+				&:hover {
+					opacity: 0.7;
+				}
+			}
+			.pink {
+				background: vr.$c-accent;
+			}
+			.blue {
+				background: vr.$c-main;
+			}
+		}
+	}
+
+	/* ✅ correct selector: apply to this nav when it has .scrolled */
+	&.scrolled {
+		padding-top: calc(env(safe-area-inset-top, 0px) + #{vr.rem(16)});
+		padding-bottom: vr.rem(16);
+	}
+
+	/* ===== breakpoints ===== */
+	@media (max-width: 768px) {
+		position: fixed;
+		top: 0;
+		left: auto;
+		right: auto;
+		z-index: 10000;
+		padding: vr.rem(16) vr.rem(20);
+		padding-top: calc(env(safe-area-inset-top, 0px) + #{vr.rem(10)});
+
+		.nav-right {
+			display: none;
+		} // hide desktop menu
+		.sp-right {
+			display: flex;
+		} // show mobile actions
+		.sp-right .hamburger {
+			display: flex;
+		}
+
+		.mobile-menu.show {
+			display: block;
+			animation: slideIn 0.25s ease-out;
+		}
+
+		/* Mobile icon coloring:
+       - default: transparent bg, main color icon & border
+       - after 696px (JS adds .is-pink): pink bg/border + white icon
+    */
+		.sp-right .icon-btn {
+			background: transparent;
+			color: vr.$c-main;
+			border-color: vr.$c-main;
+		}
+		.sp-right .icon-btn i {
+			color: inherit;
+		}
+
+		/* ✅ only these two become pink on scroll */
+		#spPhone.is-pink,
+		#spMail.is-pink {
+			background: vr.$c-accent; // #F87AAC
+			border-color: vr.$c-accent;
+			color: vr.$c-white; // makes <i> white via inherit
+		}
+
+		/* keep hamburger bars unaffected */
+		.sp-right .hamburger span {
+			background: vr.$c-main;
+		}
+	}
+
+	@media (max-width: 430px) {
+		padding-top: vr.rem(10);
+		padding-bottom: vr.rem(10);
+		padding-left: max(8px, calc((100vw - 336px) / 2));
+		padding-right: max(8px, calc((100vw - 336px) / 2));
+
+		.logo-container img {
+			height: vr.rem(28);
+		}
+		.sp-right {
+			gap: vr.rem(10);
+		}
+		.sp-right .icon-btn {
+			width: 34px;
+			height: 34px;
+		}
+		.sp-right .hamburger {
+			width: 20px;
+			height: 20px;
+		}
+	}
+}
+
+.nav-spacer {
+	height: var(--nav-h);
+}
+
+/* small polish: overlay slide-in */
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
